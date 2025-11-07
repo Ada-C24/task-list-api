@@ -1,1 +1,57 @@
-from flask import Blueprint
+from flask import Blueprint, request, Response
+from .route_utilities import validate_model, create_model, get_models_with_filters, update_model
+from datetime import datetime
+from app.models.task import Task
+from app.services.slack_service import send_msg_slack
+from app.db import db
+
+bp = Blueprint("tasks_bp", __name__, url_prefix="/tasks")
+
+@bp.post("")
+def create_task():
+    request_body = request.get_json()
+    return create_model(Task, request_body)
+
+@bp.get("")
+def get_all_tasks():
+    return get_models_with_filters(Task, filters=request.args)
+
+@bp.get("/<task_id>")
+def get_one_task(task_id):
+    task = validate_model(Task,task_id)
+    
+    return task.to_dict()
+
+@bp.put("/<task_id>")
+def update_task(task_id):
+    required_keys = ["title", "description"]
+    return update_model(Task, task_id, required_keys)
+
+@bp.patch("/<task_id>/mark_complete")
+def mark_complete_task(task_id):
+    task = validate_model(Task, task_id)
+    task.completed_at = datetime.now()
+
+    db.session.commit()
+
+    send_msg_slack(task)
+
+    return Response(status=204, mimetype="application/json")
+
+@bp.patch("/<task_id>/mark_incomplete")
+def mark_incomplete_task(task_id):
+    task = validate_model(Task, task_id)
+    task.completed_at = None
+
+    db.session.commit()
+
+    return Response(status=204, mimetype="application/json")
+
+@bp.delete("/<task_id>")
+def delete_task(task_id):
+    task = validate_model(Task,task_id)
+    
+    db.session.delete(task)
+    db.session.commit()
+
+    return Response(status=204, mimetype="application/json")
