@@ -1,5 +1,26 @@
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from ..db import db
+from typing import List
 
 class Goal(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    title: Mapped[str]
+    tasks: Mapped[List["Task"]] = relationship(back_populates="goal")
+
+    from typing import TYPE_CHECKING
+    if TYPE_CHECKING:
+        from .task import Task
+
+    @classmethod
+    def from_dict(cls, data):
+        
+        return cls(
+            title = data['title'],
+        )
+
+    def to_dict(self):
+
+        return {
+            'id': self.id,
+            'title': self.title,
+        }
