@@ -1,57 +1,63 @@
 # Task List API
 
-## Skills Assessed
+> **Note**: This is a course project from [Ada Developer Academy](https://adadeveloperacademy.org/). The project framework and requirements were provided by Ada, and I have implemented all the functionality across waves 1-7 to meet the course specifications.
 
-- Gathering technical requirements from written documentation
-- Reading, writing, and using tests
-- Demonstrating understanding of the client-server model, request-response cycle and conventional RESTful routes
-- Driving development with independent research, experimentation, and collaboration
-- Reading and using existing external web APIs
-- Using Postman as part of the development workflow
-- Using git as part of the development workflow
 
-Working with the Flask package:
+## Local Development Setup
 
-- Creating models
-- Creating conventional RESTful CRUD routes for a model
-- Reading query parameters to create custom behavior
-- Create unconventional routes for custom behavior
-- Apply knowledge about making requests in Python, to call an API inside of an API
-- Apply knowledge about environment variables
-- Creating a one-to-many relationship between two models
+### Prerequisites
+- Python 3.13+
+- PostgreSQL
+- pip and virtual environment
 
-## Goals
+### Installation Steps
 
-There's so much we want to do in the world! When we organize our goals into smaller, bite-sized tasks, we'll be able to track them more easily, and complete them!
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd task-list-api
+   ```
 
-If we make a web API to organize our tasks, we'll be able to create, read, update, and delete tasks as long as we have access to the Internet and our API is running!
+2. **Create and activate virtual environment**
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
 
-We also want to do some interesting features with our tasks. We want to be able to:
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-- Sort tasks
-- Mark them as complete
-- Get feedback about our task list through Slack
-- Organize tasks with goals
+4. **Set up environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+   Then edit `.env` with your local database credentials and Slack token (if needed).
 
-... and more!
+5. **Create local database**
+   ```bash
+   createdb task_list_api_development
+   createdb task_list_api_test
+   ```
 
-## How to Complete and Submit
+6. **Run database migrations**
+   ```bash
+   flask db upgrade
+   ```
 
-Go through the waves one-by-one and build the features of this API.
+7. **Run the application**
+   ```bash
+   flask run
+   ```
 
-At submission time, no matter where you are, submit the project via Learn.
+The API will be available at `http://localhost:5000`
 
-## Project Directions
+### Running Tests
 
-This project is designed to fulfill the features described in detail in each wave. The tests are meant to only guide your development.
+```bash
+pytest
+# Or use the provided test script
+./test.sh
+```
 
-1. [Setup](ada-project-docs/setup.md)
-1. [Testing](ada-project-docs/testing.md)
-1. [Wave 1: CRUD for one model](ada-project-docs/wave_01.md)
-1. [Wave 2: Using query params](ada-project-docs/wave_02.md)
-1. [Wave 3: Creating custom endpoints](ada-project-docs/wave_03.md)
-1. [Wave 4: Using an external web API](ada-project-docs/wave_04.md)
-1. [Wave 5: Creating a second model](ada-project-docs/wave_05.md)
-1. [Wave 6: Establishing a one-to-many relationship between two models](ada-project-docs/wave_06.md)
-1. [Wave 7: Deployment](ada-project-docs/wave_07.md)
-1. [Optional Enhancements](ada-project-docs/optional-enhancements.md)
